@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Aniversário, Ana Paula ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel+Decorative:wght@400;700;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PARTÍCULAS DE FUNDO GLOBAL -->
+  <canvas id="globalCanvas"></canvas>
+
+  <!-- CHUVA DE CORAÇÕES -->
+  <div id="heartRain"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-heart">❤</span>
+      <span class="nav-title">Ana Paula</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio" class="nav-link active" data-section="inicio">Início</a></li>
+      <li><a href="#arvore" class="nav-link" data-section="arvore">Árvore do Amor</a></li>
+      <li><a href="#galaxia" class="nav-link" data-section="galaxia">Galáxia</a></li>
+      <li><a href="#carta" class="nav-link" data-section="carta">Carta</a></li>
+      <li><a href="#historia" class="nav-link" data-section="historia">Nossa História</a></li>
+      <li><a href="#mensagem" class="nav-link" data-section="mensagem">Mensagem Final</a></li>
+      <div class="nav-indicator" id="navIndicator"></div>
+    </ul>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== SEÇÃO 1: INÍCIO ===== -->
+  <section id="inicio" class="hero-section">
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">✦ 02 de Junho ✦</div>
+      <h1 class="hero-title reveal">
+        Feliz Aniversário<br>
+        <span class="hero-name">Mamãe</span>
+        <span class="hero-heart-emoji">❤️</span>
+      </h1>
+      <span class="hero-age-line">42 anos de amor puro, força e inspiração</span>
+      <div class="hero-typed-wrap reveal">
+        <p class="hero-typed" id="heroTyped"></p>
+        <span class="cursor">|</span>
+      </div>
+      <a href="#arvore" class="btn-surprise reveal" id="btnSurprise">
+        <span class="btn-inner">
+          <span class="btn-icon">✨</span>
+          Começar a surpresa
+          <span class="btn-icon">✨</span>
+        </span>
+        <div class="btn-glow"></div>
+      </a>
+    </div>
+    <div class="floating-hearts-hero" id="floatingHeartsHero"></div>
+    <div class="hero-scroll-hint">
+      <span>role para baixo</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== SEÇÃO 2: ÁRVORE DO AMOR ===== -->
+  <section id="arvore" class="arvore-section">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Seção 02 ✦</div>
+      <h2 class="section-title">Árvore do <span class="hl-red">Amor</span></h2>
+      <p class="section-sub">Cada flor é um momento ao seu lado</p>
+    </div>
+
+    <div class="arvore-container">
+      <div class="arvore-wrap reveal">
+        <canvas id="arvoreCanvas"></canvas>
+      </div>
+
+      <div class="counter-wrap reveal">
+        <p class="counter-label">Meu amor por você começou há</p>
+        <div class="counter-display">
+          <div class="counter-unit"><span id="cDias">0</span><small>dias</small></div>
+          <div class="counter-sep">:</div>
+          <div class="counter-unit"><span id="cHoras">0</span><small>horas</small></div>
+          <div class="counter-sep">:</div>
+          <div class="counter-unit"><span id="cMin">0</span><small>minutos</small></div>
+          <div class="counter-sep">:</div>
+          <div class="counter-unit"><span id="cSeg">0</span><small>segundos</small></div>
+        </div>
+        <p class="counter-since">desde 08 de março de 2007 ❤️</p>
+      </div>
+    </div>
+
+    <!-- Pétalas caindo -->
+    <div class="petals-container" id="petalsContainer"></div>
+  </section>
+
+  <!-- ===== SEÇÃO 3: GALÁXIA DO AMOR ===== -->
+  <section id="galaxia" class="galaxia-section">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Seção 03 ✦</div>
+      <h2 class="section-title">Galáxia do <span class="hl-blue">Amor</span></h2>
+      <p class="section-sub">Um universo criado especialmente para você</p>
+    </div>
+    <div class="galaxia-wrap">
+      <canvas id="galaxiaCanvas"></canvas>
+      <div class="galaxia-overlay-text">
+        <p>Navegue pelo universo do meu amor</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEÇÃO 4: CARTA PARA MAMÃE ===== -->
+  <section id="carta" class="carta-section">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Seção 04 ✦</div>
+      <h2 class="section-title">Carta para <span class="hl-red">Mamãe</span></h2>
+      <p class="section-sub">Clique no envelope para abrir</p>
+    </div>
+
+    <div class="envelope-scene reveal" id="envelopeScene">
+      <!-- Envelope fechado -->
+      <div class="envelope" id="envelope" onclick="abrirCarta()">
+        <div class="env-body">
+          <div class="env-flap" id="envFlap"></div>
+          <div class="env-heart-seal">❤</div>
+          <div class="env-lines">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="env-hint">Toque para abrir ✉️</p>
+        </div>
+      </div>
+
+      <!-- Carta aberta -->
+      <div class="carta-aberta" id="cartaAberta">
+        <div class="carta-papel">
+          <div class="carta-deco-top">
+            <span>❤</span><span>✦</span><span>❤</span>
+          </div>
+
+          <div class="carta-foto-frame">
+            <div class="foto-glow"></div>
+            <img src="minhamae.jpeg" alt="Ana Paula" class="carta-foto" onerror="this.parentElement.innerHTML='<div class=foto-placeholder>📸<br><small>minhamae.png</small></div>'">
+          </div>
+
+          <div class="carta-texto">
+            <h3 class="carta-titulo">Para a minha mãe mais linda do mundo</h3>
+
+            <p>Mamãe,</p>
+
+            <p>Existem palavras que nunca serão suficientes para descrever o quanto você significa para mim. Mas hoje, no dia do seu aniversário, eu preciso tentar. Preciso que você saiba — com cada letra, cada vírgula, cada ponto — o quanto o seu amor transformou a minha vida.</p>
+
+            <p>Desde o primeiro dia que abri os olhos neste mundo, você estava lá. Sempre. Sem falhar uma vez. Nos dias de sol e nos dias de tempestade, nos momentos de alegria e nas madrugadas de choro, você sempre esteve ao meu lado como um farol. Como um porto seguro que nunca me deixa à deriva.</p>
+
+            <p>Eu te amo, mãe. Eu te amo de um amor que não cabe em mim. Um amor que transborda. Um amor que cresce todos os dias, a cada sorriso seu, a cada abraço que você me dá, a cada "eu te amo" que você sussurra no meu ouvido.</p>
+
+            <p>Você é a mulher mais forte que eu já conheci. Você carregou o peso do mundo nos ombros e ainda assim encontrou forças para me sorrir. Para me proteger. Para me ensinar que a vida vale a pena ser vivida com amor, com garra e com fé.</p>
+
+            <p>Obrigada por cada noite em claro. Obrigada por cada sacrifício silencioso. Obrigada por cada vez que abriu mão de algo para me dar o melhor. Obrigada por cada oração sussurrada pelo meu nome. Obrigada por acreditar em mim quando eu mesma não acreditava.</p>
+
+            <p>Você me ensinou a ser quem eu sou. Me ensinou que o amor é um ato de coragem, que a bondade nunca é fraqueza, que a família é o maior tesouro que existe neste mundo. E eu aprendi tudo isso só de te observar.</p>
+
+            <p>Mãe, você é a minha maior inspiração. Quando eu crescer, quero ter metade da sua força, metade da sua beleza, metade da sua bondade. Porque com isso eu já seria incrível — e tudo por causa de você.</p>
+
+            <p>Hoje, 02 de junho, o mundo ganhou luz. Porque foi o dia em que a pessoa mais especial da minha vida nasceu. E eu agradeço a Deus todos os dias por ter me dado você como mãe. Não existe sorte maior, não existe bênção maior.</p>
+
+            <p><strong>Eu te amo hoje. Eu te amo amanhã. Eu te amo para sempre. Eu te amo infinitamente, mamãe. ❤️</strong></p>
+
+            <p>Que este dia seja tão lindo quanto você é. Que cada segundo do seu aniversário seja preenchido de alegria, amor e tudo de bom que você merece. Porque você merece o mundo inteiro.</p>
+
+            <div class="carta-assinatura">
+              <p>Com todo o amor que existe dentro de mim,</p>
+              <p class="assinatura-nome">Hanna ❤️</p>
+            </div>
+
+            <div class="carta-deco-bottom">
+              <span>❤</span><span>✦</span><span>❤</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-fechar-carta" onclick="fecharCarta()">✕ Fechar carta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEÇÃO 5: NOSSA HISTÓRIA ===== -->
+  <section id="historia" class="historia-section">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Seção 05 ✦</div>
+      <h2 class="section-title">Nossa <span class="hl-blue">História</span></h2>
+      <p class="section-sub">Uma linha do tempo de amor e gratidão</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal" data-side="left">
+        <div class="tl-dot">❤</div>
+        <div class="tl-card">
+          <div class="tl-date">08 / 03 / 2007</div>
+          <h4>O Começo de Tudo</h4>
+          <p>Foi o dia em que comecei a receber o maior amor do mundo. Abri os olhos e você estava lá — meu primeiro lar, minha primeira casa, meu primeiro lar.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="right">
+        <div class="tl-dot">🌸</div>
+        <div class="tl-card">
+          <div class="tl-date">Minha Infância</div>
+          <h4>Dias de Alegria</h4>
+          <p>Obrigada por cada abraço apertado, por cada história na hora de dormir, por cada banda-aid no joelho ralado, por cada sorriso que você me deu de graça, sem pedir nada em troca.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="left">
+        <div class="tl-dot">⭐</div>
+        <div class="tl-card">
+          <div class="tl-date">Minha Adolescência</div>
+          <h4>Minha Âncora</h4>
+          <p>Obrigada por cada conselho, por cada conversa, por cada vez que você me ouviu sem me julgar. Por ser minha melhor amiga quando eu mais precisava de alguém ao meu lado.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="right">
+        <div class="tl-dot">💫</div>
+        <div class="tl-card">
+          <div class="tl-date">Hoje</div>
+          <h4>Minha Heroína</h4>
+          <p>Obrigada por nunca desistir de mim. Por acreditar em mim quando eu duvidei de mim mesma. Você é minha força, meu exemplo, minha maior razão de ser uma pessoa melhor.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="left">
+        <div class="tl-dot">🎂</div>
+        <div class="tl-card tl-card-special">
+          <div class="tl-date">02 / 06 / 2026</div>
+          <h4>42 Anos de Luz</h4>
+          <p>42 anos iluminando vidas, espalhando amor, sendo exemplo de força e beleza. Que os próximos anos sejam ainda mais repletos de alegria, saúde e todo o amor que você merece.</p>
+          <div class="tl-fireworks">🎉🎊✨🎂✨🎊🎉</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEÇÃO 6: MENSAGENS ===== -->
+  <section id="mensagens" class="mensagens-section">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Mensagens ✦</div>
+      <h2 class="section-title">Palavras do <span class="hl-red">Coração</span></h2>
+      <p class="section-sub">Clique nos cartões para revelar mais amor ❤️</p>
+    </div>
+    <div class="cards-grid" id="cardsGrid">
+      <!-- gerados pelo JS -->
+    </div>
+  </section>
+
+  <!-- ===== SEÇÃO 7: SURPRESA FINAL ===== -->
+  <section id="surpresa" class="surpresa-section">
+    <div class="section-header reveal">
+      <div class="section-tag">✦ Surpresa ✦</div>
+      <h2 class="section-title">Última <span class="hl-blue">Surpresa</span></h2>
+    </div>
+    <div class="surpresa-center reveal">
+      <button class="btn-surpresa" id="btnSurpresaFinal" onclick="lancarSurpresa()">
+        <span>🎆</span>
+        Última Surpresa
+        <span>🎆</span>
+      </button>
+    </div>
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="big-heart-container" id="bigHeartContainer">
+      <div class="big-heart" id="bigHeart">
+        <div class="big-heart-text" id="bigHeartText">
+          <p>Eu te amo</p>
+          <p>infinitamente,</p>
+          <p>mamãe.</p>
+          <span>❤️</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEÇÃO 8: MENSAGEM FINAL ===== -->
+  <section id="mensagem" class="mensagem-final-section">
+    <div class="mf-bg"></div>
+    <div class="mf-content reveal">
+      <div class="mf-tag">✦ Com todo meu amor ✦</div>
+      <div class="mf-quote-icon">❝</div>
+      <div class="mf-texto">
+        <p>Mamãe, se eu pudesse escolher mil vezes,<br>em todas elas escolheria você para ser minha mãe.</p>
+        <p>Obrigada por cada sacrifício.<br>Obrigada por cada abraço.<br>Obrigada por cada palavra.<br>Obrigada por cada gesto de amor.</p>
+        <p>Você é a melhor parte da minha vida.<br>Você é meu exemplo.<br>Minha força.<br>Minha inspiração.<br>Minha heroína.<br>Meu lar.</p>
+        <p>Eu te amo mais do que palavras conseguem explicar.</p>
+        <p class="mf-dest">Feliz aniversário, Ana Paula.</p>
+        <p>Que Deus abençoe sua vida hoje e sempre.</p>
+      </div>
+      <div class="mf-assinatura">
+        <div class="mf-linha"></div>
+        <p>Com todo meu amor,</p>
+        <p class="mf-nome">Hanna <span class="mf-heart">❤️</span></p>
+      </div>
+    </div>
+
+    <div class="mf-footer">
+      <p>Ana Paula Da Silva Dias</p>
+      <p>42 anos • 02 de Junho de 2026</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
